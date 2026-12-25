@@ -1,0 +1,17 @@
+{
+  "name": "pc-architect-frontend",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Фронтенд конфигуратора ПК PC-ARCHITECT на ES-модулях",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs --root src --proxy",
+    "dev:mock": "node scripts/dev-server.mjs --root src --mock",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "test:e2e": "node tests/e2e/run.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

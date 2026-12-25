@@ -1,0 +1,37 @@
+@font-face {
+  font-family: Onest;
+  src: url("/assets/onest.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0c0f13;
+  --surface: #15191f;
+  --surface-2: #1c2129;
+  --surface-3: #272e38;
+  --border: #282e37;
+  --border-strong: #373f4a;
+  --text: #f3f5f8;
+  --text-muted: #9da7b6;
+  --accent: #55efc5;
+  --accent-strong: #45e6bb;
+  --accent-contrast: #09241e;
+  --success: var(--accent);
+  --success-bg: #16332d;
+  --warning: #f6c875;
+  --warning-bg: #362d20;
+  --danger: #ff8e93;
+  --danger-bg: #391e26;
+  --focus: #7fffdc;
+  --shadow: 0 12px 40px #0004;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font: Onest, "Segoe UI", Arial, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+  --header-h: 76px;
+  --width: 1248px;
+  --gutter: clamp(20px, 4vw, 52px);
+}
