@@ -83,6 +83,7 @@ Nginx обслуживает интерфейс и API с одного адре�
 | `GET /api/admin/summary/` | `counts` — число пользователей, сборок, моделей и активных баннеров. `specs` — характеристики и типы полей по категориям |
 | `GET /api/admin/users/` | `items` со сведениями о пользователях, дате регистрации, активности и правах |
 | `PATCH /api/admin/users/{user_id}/` | `{is_active}`. Значение `false` блокирует пользователя и завершает его сеансы |
+| `POST /api/admin/users/{user_id}/make-admin/` | 204 после выдачи прав активному пользователю. Тело запроса не требуется |
 | `GET /api/admin/builds/` | `items` со сборками и именами владельцев |
 | `DELETE /api/admin/builds/{build_id}/` | 204 после удаления сборки |
 | `PATCH /api/admin/categories/{slug}/` | `{name, display_order}`. Код категории остаётся постоянным |
@@ -105,7 +106,7 @@ Nginx обслуживает интерфейс и API с одного адре�
 | `401` | `INVALID_CREDENTIALS`, `UNAUTHENTICATED` | Неверные данные входа или недействительный сеанс |
 | `403` | `CSRF_FAILED`, `STAFF_ONLY`, `STAFF_PROTECTED` | Ошибка CSRF, недостаточно прав или попытка изменить статус администратора |
 | `404` | `NOT_FOUND` | Объект отсутствует или недоступен |
-| `409` | `IDENTITY_EXISTS`, `IN_USE` | Имя или email заняты либо модель используется в сборке |
+| `409` | `IDENTITY_EXISTS`, `IN_USE`, `USER_INACTIVE` | Имя или email заняты, модель используется в сборке либо получатель прав заблокирован |
 | `422` | `INVALID_FIELDS`, `INVALID_CATEGORY`, `INVALID_COMPONENT` | Неверные данные запроса |
 | `429` | `TOO_MANY_ATTEMPTS` | Исчерпан лимит входа. Срок ожидания передаётся в `Retry-After`. |
 | `503` | `DATABASE_UNAVAILABLE` | База данных недоступна |

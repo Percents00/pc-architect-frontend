@@ -135,10 +135,17 @@ export function AdminView() {
   function userRow(user) {
     const active = user.is_active;
     const label = active ? "Заблокировать" : "Разблокировать";
+    const path = "users/" + user.id + "/";
     return row(user.username, user.email + " · " + formatDate(user.date_joined), user.is_staff ? badge("Администратор", true) : [
       !active && badge("Заблокирован", false),
+      active && button("Назначить администратором", "shield", event => action(event, () =>
+        save(path + "make-admin/", "POST", undefined, "Права администратора выданы."), {
+          title: "Выдать права администратора?",
+          message: user.email + " получит полный доступ к панели управления, включая выдачу прав другим пользователям.",
+          confirmLabel: "Выдать права",
+        })),
       button(label, null, event => action(event, () =>
-        save("users/" + user.id + "/", "PATCH", { is_active: !active }), {
+        save(path, "PATCH", { is_active: !active }), {
           title: label + " пользователя?", message: active ? "Все сеансы " + user.username + " завершатся." : user.username + " сможет снова войти.",
           confirmLabel: label, danger: active,
         }), active ? "ghost-danger" : "secondary"),
